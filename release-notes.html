@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas de Lançamento | Plataforma Fusion</title>
+    <!-- Fonte Inter (Melhora a aparência) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght%40400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis CSS para cores e tamanhos */
+        :root {
+            --cor-fundo: #f9fafb;
+            --cor-primaria: #4f46e5; /* indigo-600 */
+            --cor-texto-primario: #111827; /* gray-900 */
+            --cor-texto-secundario: #6b7280; /* gray-500 */
+            --cor-borda-principal: #6366f1; /* indigo-500 */
+            --cor-tag-novo: #10b981; /* green-500 */
+            --cor-tag-melhoria: #3b82f6; /* blue-500 */
+            --cor-tag-correcao: #ef4444; /* red-500 */
+            --cor-borda-patch: #f59e0b; /* yellow-500 */
+        }
+
+        /* 1. Estilos Globais e Responsividade Básica (Body) */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cor-fundo);
+            min-height: 100vh;
+            padding: 1rem; /* p-4 */
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* 2. Container Principal (max-w-4xl mx-auto) */
+        /* Removendo max-width e margin do .container para usar .main-wrapper */
+        .release-content-area {
+            flex-grow: 1;
+        }
+
+        /* Novo Wrapper para a Estrutura Sidebar + Conteúdo */
+        .main-wrapper {
+            max-width: 72rem; /* Aumentado para acomodar sidebar + conteúdo */
+            margin-left: auto;
+            margin-right: auto;
+            display: flex; /* Habilita o layout de coluna/linha */
+            gap: 2rem;
+        }
+        
+        /* 3. Estilos do Sidebar */
+        .sidebar {
+            display: none; /* Esconde por padrão em telas pequenas */
+        }
+        
+        .sidebar-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--cor-texto-secundario);
+            font-size: 0.875rem;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .sidebar-link-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sidebar-link a {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            color: var(--cor-texto-primario);
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .sidebar-link a:hover {
+            background-color: #eef2ff; /* Light indigo background on hover */
+            color: var(--cor-primaria);
+        }
+
+        /* 4. Estilos do Cabeçalho */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* mb-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* text-5xl (ajustado para mobile) */
+            font-weight: 800; /* font-extrabold */
+            color: var(--cor-texto-primario);
+            letter-spacing: -0.05em; /* tracking-tight */
+            margin-bottom: 0.5rem; /* mb-2 */
+        }
+
+        .header p {
+            font-size: 1.25rem; /* text-xl */
+            color: var(--cor-primaria);
+            font-weight: 500; /* font-medium */
+        }
+
+        /* 5. Layout da Seção de Notas (space-y-12) */
+        .release-section {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem; /* space-y-12 */
+        }
+
+        /* 6. Estilos dos Cards de Lançamento */
+        .release-card {
+            background-color: #fff;
+            padding: 1.5rem; /* p-6 */
+            border-radius: 1rem; /* rounded-2xl */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); /* shadow-md */
+            transition: box-shadow 0.3s ease-in-out;
+            /* Garante que o scroll para a âncora posicione o topo corretamente */
+            scroll-margin-top: 2rem; 
+        }
+
+        /* Estilo para o Card Principal (v3.0.0) */
+        .release-card-major {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); /* shadow-xl */
+            border-top: 8px solid var(--cor-borda-principal);
+        }
+
+        .release-card-major:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* hover:shadow-2xl */
+        }
+
+        /* Estilo para o Card Patch (v2.5.1) */
+        .release-card-patch {
+            border-left: 4px solid var(--cor-borda-patch);
+        }
+
+        /* Detalhes do Card */
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem; /* mb-4 */
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem; /* text-2xl */
+            font-weight: 700; /* font-bold */
+            color: var(--cor-texto-primario);
+        }
+
+        .release-card-major .card-header h2 {
+            font-size: 1.875rem; /* text-3xl */
+        }
+
+        .card-date {
+            font-size: 0.875rem; /* text-sm */
+            font-weight: 500; /* font-medium */
+            color: var(--cor-texto-secundario);
+        }
+
+        .release-card-major .card-date {
+            background-color: #eef2ff; /* indigo-100 */
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px; /* rounded-full */
+        }
+        
+        .card-description {
+            color: var(--cor-texto-secundario);
+            margin-bottom: 1.5rem; /* mb-6 */
+            padding-bottom: 1rem; /* pb-4 */
+            border-bottom: 1px solid #e5e7eb; /* border-b */
+        }
+
+        /* 7. Estilos das Listas de Alterações */
+        .change-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem; /* space-y-4 */
+        }
+
+        .release-card-patch .change-list {
+            gap: 0.75rem; /* space-y-3 */
+        }
+
+        .change-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .change-icon {
+            font-size: 1.5rem; /* text-2xl */
+            margin-right: 0.75rem; /* mr-3 */
+            margin-top: 0.25rem; /* mt-1 */
+            flex-shrink: 0;
+        }
+
+        .release-card-patch .change-icon {
+            font-size: 1.25rem; /* text-xl */
+            margin-top: 0.125rem; /* mt-0.5 */
+        }
+        
+        .change-details p:first-child {
+            font-weight: 600; /* font-semibold */
+            color: #1f2937; /* gray-700 */
+        }
+
+        .change-details p:last-child {
+            font-size: 0.875rem; /* text-sm */
+            color: var(--cor-texto-secundario);
+        }
+
+        /* 8. Estilos das Tags */
+        .tag {
+            display: inline-block;
+            font-weight: 600; /* font-semibold */
+            padding: 0.125rem 0.5rem; /* px-2 py-0.5 */
+            border-radius: 9999px; /* rounded-full */
+            font-size: 0.75rem; /* text-xs */
+            color: #fff;
+            text-transform: uppercase;
+        }
+        .tag-feature { background-color: var(--cor-tag-novo); }
+        .tag-improvement { background-color: var(--cor-tag-melhoria); }
+        .tag-fix { background-color: var(--cor-tag-correcao); }
+        
+        /* 9. Estilos do Rodapé */
+        .footer {
+            text-align: center;
+            margin-top: 4rem; /* mt-16 */
+            color: var(--cor-texto-secundario);
+            font-size: 0.875rem; /* text-sm */
+        }
+
+        /* 10. Media Queries para Layout Desktop */
+        @media (min-width: 1024px) { /* Exibir sidebar e layout de coluna em telas maiores (Laptops/Desktops) */
+            body {
+                padding: 2rem; /* sm:p-8 */
+            }
+            
+            .header {
+                text-align: left;
+            }
+
+            .main-wrapper {
+                flex-direction: row; /* Sidebar e conteúdo lado a lado */
+                align-items: flex-start;
+            }
+
+            .sidebar {
+                display: block; /* Exibe o sidebar */
+                position: sticky;
+                top: 2rem; /* Espaçamento do topo da tela */
+                width: 14rem; /* Largura definida para a navegação */
+                padding-right: 2rem;
+                flex-shrink: 0;
+            }
+
+            .release-content-area {
+                max-width: 50rem; /* Limita a largura do conteúdo principal */
+            }
+
+            .header h1 {
+                font-size: 3rem; /* text-5xl no desktop */
+            }
+            .release-card {
+                padding: 2rem; /* sm:p-8 */
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Wrapper para Sidebar + Conteúdo Principal (Centralizado) -->
+    <div class="main-wrapper">
+
+        <!-- Menu Lateral (Sidebar) - Visível apenas em Desktop -->
+        <nav class="sidebar">
+            <h3 class="sidebar-title">Navegação Rápida</h3>
+            <ul class="sidebar-link-list">
+                <li class="sidebar-link"><a href="#v3-0-0">Versão 3.0.0 (Atual)</a></li>
+                <li class="sidebar-link"><a href="#v2-5-1">Versão 2.5.1</a></li>
+                <li class="sidebar-link"><a href="#v2-4-0">Versão 2.4.0</a></li>
+                <li class="sidebar-link"><a href="#v2-3-5">Versão 2.3.5</a></li>
+                <li class="sidebar-link"><a href="#v2-0-0">Versão 2.0.0</a></li>
+                <li class="sidebar-link"><a href="#v1-9-0">Versão 1.9.0</a></li>
+            </ul>
+        </nav>
+
+        <!-- Área de Conteúdo Principal -->
+        <div class="release-content-area">
+
+            <!-- Cabeçalho -->
+            <header class="header">
+                <h1>Notas de Lançamento</h1>
+                <p>Plataforma Fusion - Onde a Inovação Encontra a Eficiência</p>
+            </header>
+
+            <!-- Seção de Notas de Lançamento -->
+            <div class="release-section">
+
+                <!-- Card de Lançamento: v3.0.0 (Grande Atualização) -->
+                <div id="v3-0-0" class="release-card release-card-major">
+                    <div class="card-header">
+                        <h2>Versão 3.0.0</h2>
+                        <span class="card-date">21 de Novembro, 2025</span>
+                    </div>
+                    <p class="card-description">
+                        A maior atualização do ano! Apresentamos o novo motor de análise e uma interface redesenhada para uma experiência mais rápida e intuitiva.
+                    </p>
+
+                    <ul class="change-list">
+                        <!-- Novo Recurso -->
+                        <li class="change-item">
+                            <span class="change-icon">✨</span>
+                            <div class="change-details">
+                                <span class="tag tag-feature">NOVO RECURSO</span>
+                                <p class="mt-1">Dashboard Interativo 2.0</p>
+                                <p>Completamente redesenhado com widgets personalizáveis e taxa de atualização em tempo real (menos de 1 segundo).</p>
+                            </div>
+                        </li>
+                        <!-- Melhoria -->
+                        <li class="change-item">
+                            <span class="change-icon">🚀</span>
+                            <div class="change-details">
+                                <span class="tag tag-improvement">MELHORIA</span>
+                                <p class="mt-1">Otimização de Performance no Backend</p>
+                                <p>Redução de 40% no tempo de carregamento de grandes conjuntos de dados. O motor de busca está mais rápido.</p>
+                            </div>
+                        </li>
+                        <!-- Novo Recurso (Dark Mode) -->
+                        <li class="change-item">
+                            <span class="change-icon">🌑</span>
+                            <div class="change-details">
+                                <span class="tag tag-feature">NOVO RECURSO</span>
+                                <p class="mt-1">Modo Escuro Nativo</p>
+                                <p>Ative o novo Modo Escuro para uma visualização mais confortável durante a noite ou em ambientes com pouca luz.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card de Lançamento: v2.5.1 (Pequeno Patch) -->
+                <div id="v2-5-1" class="release-card release-card-patch">
+                    <div class="card-header">
+                        <h2>Versão 2.5.1</h2>
+                        <span class="card-date">28 de Outubro, 2025</span>
+                    </div>
+                    <p class="card-description">
+                        Um pequeno patch de manutenção focado em correções de usabilidade e estabilidade.
+                    </p>
+
+                    <ul class="change-list">
+                        <!-- Correção de Bug -->
+                        <li class="change-item">
+                            <span class="change-icon">🐞</span>
+                            <div class="change-details">
+                                <span class="tag tag-fix">CORREÇÃO</span>
+                                <p class="mt-0.5">Filtros de Data Incorretos</p>
+                                <p>Corrigido um bug onde a filtragem por datas não considerava o fuso horário do usuário, causando desalinhamentos nos relatórios.</p>
+                            </div>
+                        </li>
+                         <!-- Melhoria -->
+                        <li class="change-item">
+                            <span class="change-icon">👍</span>
+                            <div class="change-details">
+                                <span class="tag tag-improvement">MELHORIA</span>
+                                <p class="mt-0.5">Responsividade do Menu Lateral</p>
+                                <p>O menu lateral agora é totalmente responsivo, fechando automaticamente em telas menores (mobile) após a navegação.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- NOVO CARD: v2.4.0 (Atualização de Recurso) -->
+                <div id="v2-4-0" class="release-card">
+                    <div class="card-header">
+                        <h2>Versão 2.4.0</h2>
+                        <span class="card-date">08 de Outubro, 2025</span>
+                    </div>
+                    <p class="card-description">
+                        Lançamento da integração com sistemas externos via API key e melhorias no fluxo de trabalho.
+                    </p>
+
+                    <ul class="change-list">
+                        <!-- Novo Recurso -->
+                        <li class="change-item">
+                            <span class="change-icon">🔗</span>
+                            <div class="change-details">
+                                <span class="tag tag-feature">NOVO RECURSO</span>
+                                <p class="mt-0.5">Integração API Externa</p>
+                                <p>Suporte para criação e gestão de chaves API para integração de dados com sistemas de terceiros.</p>
+                            </div>
+                        </li>
+                         <!-- Melhoria -->
+                        <li class="change-item">
+                            <span class="change-icon">⚙️</span>
+                            <div class="change-details">
+                                <span class="tag tag-improvement">MELHORIA</span>
+                                <p class="mt-0.5">Processamento de Tarefas em Lote</p>
+                                <p>Aumentamos a velocidade de processamento de tarefas em lote em 25% com otimizações de memória.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- NOVO CARD: v2.3.5 (Pequeno Patch) -->
+                <div id="v2-3-5" class="release-card release-card-patch">
+                    <div class="card-header">
+                        <h2>Versão 2.3.5</h2>
+                        <span class="card-date">25 de Setembro, 2025</span>
+                    </div>
+                    <p class="card-description">
+                        Correções críticas de segurança e bugs na visualização de tabelas.
+                    </p>
+
+                    <ul class="change-list">
+                        <!-- Correção de Bug -->
+                        <li class="change-item">
+                            <span class="change-icon">🔒</span>
+                            <div class="change-details">
+                                <span class="tag tag-fix">CORREÇÃO</span>
+                                <p class="mt-0.5">Vulnerabilidade de Sessão</p>
+                                <p>Corrigida uma falha de segurança que poderia permitir a expiração indevida de sessões de usuário em navegadores específicos.</p>
+                            </div>
+                        </li>
+                         <!-- Melhoria -->
+                        <li class="change-item">
+                            <span class="change-icon">🎨</span>
+                            <div class="change-details">
+                                <span class="tag tag-improvement">MELHORIA</span>
+                                <p class="mt-0.5">Visualização de Grades de Dados</p>
+                                <p>Melhoria na rolagem e na fixação de cabeçalhos em tabelas com milhares de linhas.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card de Lançamento: v2.0.0 (Lançamento Inicial da Interface Atual) -->
+                <div id="v2-0-0" class="release-card" style="opacity: 0.8;">
+                    <div class="card-header">
+                        <h2>Versão 2.0.0</h2>
+                        <span class="card-date">01 de Setembro, 2025</span>
+                    </div>
+                    <p class="card-description">
+                        O lançamento que marcou a virada de chave! Nova arquitetura e design.
+                    </p>
+
+                    <ul class="change-list">
+                        <li class="change-item">
+                            <span class="change-icon">🎉</span>
+                            <div class="change-details">
+                                <span class="tag tag-feature">LANÇAMENTO</span>
+                                <p class="mt-0.5">Nova Interface (UI/UX)</p>
+                                <p>Lançamento de uma interface completamente renovada, mais limpa e focada na produtividade.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- NOVO CARD: v1.9.0 (Versão Legada) -->
+                <div id="v1-9-0" class="release-card" style="opacity: 0.5;">
+                    <div class="card-header">
+                        <h2>Versão 1.9.0</h2>
+                        <span class="card-date">10 de Agosto, 2025</span>
+                    </div>
+                    <p class="card-description">
+                        Última versão antes da grande atualização 2.0. Foco na estabilidade do motor legado.
+                    </p>
+
+                    <ul class="change-list">
+                        <li class="change-item">
+                            <span class="change-icon">👴</span>
+                            <div class="change-details">
+                                <span class="tag tag-fix">LEGADO</span>
+                                <p class="mt-0.5">Correção de Compatibilidade de Navegador</p>
+                                <p>Ajustes finais para compatibilidade com versões mais antigas do Internet Explorer (apenas para usuários legados).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+
+            <!-- Rodapé -->
+            <footer class="footer">
+                <p>&copy; 2025 Plataforma Fusion. Todas as notas de lançamento estão sujeitas a alterações.</p>
+            </footer>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
